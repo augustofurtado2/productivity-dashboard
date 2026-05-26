@@ -1,0 +1,330 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+:root {
+  --bg: #0f0f13;
+  --surface: #1a1a24;
+  --surface2: #22222e;
+  --accent: #7c6aff;
+  --accent2: #a892ff;
+  --text: #e8e8f0;
+  --text-muted: #888899;
+  --success: #4caf82;
+  --danger: #ff6b6b;
+  --radius: 16px;
+}
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: 'Segoe UI', system-ui, sans-serif;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+/* HEADER */
+header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 20px 32px;
+  background: var(--surface);
+  border-bottom: 1px solid #2a2a3a;
+}
+
+#datetime {
+  display: flex;
+  flex-direction: column;
+}
+
+#date {
+  font-size: 0.85rem;
+  color: var(--text-muted);
+}
+
+#time {
+  font-size: 2rem;
+  font-weight: 700;
+  letter-spacing: 2px;
+  color: var(--accent2);
+}
+
+#weather {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: var(--surface2);
+  padding: 10px 18px;
+  border-radius: 50px;
+  font-size: 0.9rem;
+}
+
+#weather-icon {
+  font-size: 1.3rem;
+}
+
+/* MAIN GRID */
+main {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 24px;
+  padding: 32px;
+  flex: 1;
+}
+
+@media (max-width: 900px) {
+  main { grid-template-columns: 1fr 1fr; }
+}
+@media (max-width: 600px) {
+  main { grid-template-columns: 1fr; padding: 16px; }
+  header { padding: 16px; }
+}
+
+/* CARD */
+.card {
+  background: var(--surface);
+  border-radius: var(--radius);
+  padding: 24px;
+  border: 1px solid #2a2a3a;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.card h2 {
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+/* TO-DO */
+.todo-input {
+  display: flex;
+  gap: 8px;
+}
+
+.todo-input input {
+  flex: 1;
+  background: var(--surface2);
+  border: 1px solid #2a2a3a;
+  border-radius: 8px;
+  padding: 10px 14px;
+  color: var(--text);
+  font-size: 0.95rem;
+  outline: none;
+  transition: border-color 0.2s;
+}
+
+.todo-input input:focus {
+  border-color: var(--accent);
+}
+
+.todo-input button {
+  background: var(--accent);
+  color: white;
+  border: none;
+  border-radius: 8px;
+  width: 40px;
+  font-size: 1.4rem;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.todo-input button:hover {
+  background: var(--accent2);
+}
+
+#todo-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  max-height: 320px;
+  overflow-y: auto;
+}
+
+#todo-list li {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: var(--surface2);
+  padding: 10px 14px;
+  border-radius: 8px;
+  font-size: 0.95rem;
+  animation: fadeIn 0.2s ease;
+}
+
+#todo-list li.done span {
+  text-decoration: line-through;
+  color: var(--text-muted);
+}
+
+#todo-list li input[type="checkbox"] {
+  accent-color: var(--accent);
+  width: 16px;
+  height: 16px;
+  cursor: pointer;
+}
+
+#todo-list li .delete-btn {
+  margin-left: auto;
+  background: none;
+  border: none;
+  color: var(--text-muted);
+  cursor: pointer;
+  font-size: 1rem;
+  line-height: 1;
+  padding: 2px 6px;
+  border-radius: 4px;
+  transition: color 0.2s;
+}
+
+#todo-list li .delete-btn:hover {
+  color: var(--danger);
+}
+
+/* POMODORO */
+#pomodoro-mode {
+  display: flex;
+  gap: 8px;
+}
+
+.mode-btn {
+  flex: 1;
+  padding: 8px;
+  background: var(--surface2);
+  color: var(--text-muted);
+  border: 1px solid #2a2a3a;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 0.8rem;
+  transition: all 0.2s;
+}
+
+.mode-btn.active {
+  background: var(--accent);
+  color: white;
+  border-color: var(--accent);
+}
+
+#pomodoro-display {
+  font-size: 4rem;
+  font-weight: 700;
+  text-align: center;
+  letter-spacing: 4px;
+  color: var(--accent2);
+  font-variant-numeric: tabular-nums;
+}
+
+#pomodoro-controls {
+  display: flex;
+  gap: 12px;
+}
+
+#pomodoro-controls button {
+  flex: 1;
+  padding: 12px;
+  border: none;
+  border-radius: 8px;
+  font-size: 0.95rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: opacity 0.2s;
+}
+
+#pomo-start {
+  background: var(--accent);
+  color: white;
+}
+
+#pomo-reset {
+  background: var(--surface2);
+  color: var(--text);
+  border: 1px solid #2a2a3a;
+}
+
+#pomodoro-controls button:hover {
+  opacity: 0.85;
+}
+
+#pomodoro-count {
+  text-align: center;
+  font-size: 0.85rem;
+  color: var(--text-muted);
+}
+
+#session-count {
+  color: var(--success);
+  font-weight: 600;
+}
+
+/* NOTAS */
+#notes-area {
+  flex: 1;
+  min-height: 240px;
+  background: var(--surface2);
+  border: 1px solid #2a2a3a;
+  border-radius: 8px;
+  padding: 14px;
+  color: var(--text);
+  font-size: 0.95rem;
+  font-family: inherit;
+  resize: none;
+  outline: none;
+  line-height: 1.6;
+  transition: border-color 0.2s;
+}
+
+#notes-area:focus {
+  border-color: var(--accent);
+}
+
+.notes-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+#notes-saved {
+  font-size: 0.8rem;
+  color: var(--success);
+  opacity: 0;
+  transition: opacity 0.3s;
+}
+
+#notes-saved.visible {
+  opacity: 1;
+}
+
+#notes-clear {
+  background: none;
+  border: 1px solid #2a2a3a;
+  color: var(--text-muted);
+  padding: 6px 14px;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 0.85rem;
+  transition: all 0.2s;
+}
+
+#notes-clear:hover {
+  border-color: var(--danger);
+  color: var(--danger);
+}
+
+/* SCROLLBAR */
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: #2a2a3a; border-radius: 3px; }
+
+/* ANIMATION */
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(-4px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
